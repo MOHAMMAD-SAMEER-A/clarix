@@ -59,3 +59,20 @@ flowchart LR
    ```
 
 4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Deploy on Render
+
+Clarix includes a [`render.yaml`](./render.yaml) Blueprint and a `/api/health` check endpoint for zero-config deployment on **Render**:
+
+### Option A: Render Blueprint (Recommended)
+1. In the [Render Dashboard](https://dashboard.render.com/), click **New + → Blueprint**.
+2. Connect your GitHub repository (`MOHAMMAD-SAMEER-A/clarix`).
+3. Render automatically reads `render.yaml`, installs dependencies, builds the app, and checks `/api/health`.
+4. (Optional) Add `GEMINI_API_KEY` when prompted—without it, Clarix automatically runs on its deterministic fallback engine.
+
+### Option B: Manual Render Web Service
+- **Environment:** `Node` (`.node-version` pins Node `22`)
+- **Build Command:** `npm ci && npm run build`
+- **Start Command:** `npm run start`
+- **Health Check Path:** `/api/health`
+- **Environment Variables:** `NODE_ENV=production`, `GEMINI_API_KEY=<your_key>` (optional)
