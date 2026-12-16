@@ -60,19 +60,15 @@ flowchart LR
 
 4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Deploy on Render
+## Deploy on Vercel (Recommended — Zero Sleep)
 
-Clarix includes a [`render.yaml`](./render.yaml) Blueprint and a `/api/health` check endpoint for zero-config deployment on **Render**:
+Clarix runs natively on **Vercel** with instant global CDN page loads, serverless AI API routes, and zero "waking up" sleep screens:
 
-### Option A: Render Blueprint (Recommended)
-1. In the [Render Dashboard](https://dashboard.render.com/), click **New + → Blueprint**.
-2. Connect your GitHub repository (`MOHAMMAD-SAMEER-A/clarix`).
-3. Render automatically reads `render.yaml`, installs dependencies, builds the app, and checks `/api/health`.
-4. (Optional) Add `GEMINI_API_KEY` when prompted—without it, Clarix automatically runs on its deterministic fallback engine.
+1. Open [https://vercel.com/new](https://vercel.com/new) and sign in with GitHub.
+2. Import **`MOHAMMAD-SAMEER-A/clarix`** (Framework Preset is auto-detected as **Next.js**).
+3. Expand **Environment Variables** and add:
+   - Name: `GEMINI_API_KEY`
+   - Value: your Gemini API key *(optional—Clarix automatically uses its built-in deterministic fallback engine if omitted)*.
+4. Click **Deploy** — your live `*.vercel.app` URL will be ready in ~1 minute, with automatic redeploys on every push to `main`.
 
-### Option B: Manual Render Web Service
-- **Environment:** `Node` (`.node-version` pins Node `22`)
-- **Build Command:** `npm ci && npm run build`
-- **Start Command:** `npm run start`
-- **Health Check Path:** `/api/health`
-- **Environment Variables:** `NODE_ENV=production`, `GEMINI_API_KEY=<your_key>` (optional)
+> **Health Check Endpoint:** `GET /api/health` returns `{ status: "ok", service: "clarix", engine, timestamp }`.
